@@ -1,0 +1,240 @@
+<!-- ========================================================= -->
+<!-- Scheduling SaaS Portfolio                                 -->
+<!-- README v1.0                                                -->
+<!-- ========================================================= -->
+
+<div align="center">
+
+# Scheduling SaaS Portfolio
+
+### Multi-tenant Scheduling Platform built with Django
+
+> **A technical portfolio documenting the architecture, engineering decisions and evolution of a real-world SaaS project.**
+
+<br>
+
+<!-- TODO: Add custom banner -->
+
+![Status](https://img.shields.io/badge/status-active-success?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python)
+![Django](https://img.shields.io/badge/Django-5.x-092E20?style=for-the-badge&logo=django)
+![Docker](https://img.shields.io/badge/Docker-enabled-2496ED?style=for-the-badge&logo=docker)
+![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)
+
+</div>
+
+---
+
+# About the Project
+
+Scheduling SaaS é uma plataforma de agendamentos desenvolvida para empresas que trabalham com horários marcados, como barbearias, salões de beleza, clínicas, estúdios e diversos prestadores de serviços.
+
+Desde sua concepção, o sistema foi planejado para ser **multi-tenant**, permitindo que múltiplas empresas utilizem a mesma aplicação com isolamento lógico de dados através de subdomínios.
+
+O projeto possui uma arquitetura modular baseada em Django, integração com serviços externos, pagamentos online, autenticação por perfis, testes automatizados, ambiente Docker e uma documentação técnica completa.
+
+> **Este repositório NÃO contém o código-fonte do sistema.**
+
+Seu objetivo é documentar toda a arquitetura do projeto, decisões técnicas, funcionalidades, infraestrutura, desafios enfrentados e a evolução do desenvolvimento, funcionando como documentação oficial e portfólio técnico.
+
+---
+
+# Project Goals
+
+Este projeto foi criado com os seguintes objetivos:
+
+- Desenvolver um SaaS moderno utilizando boas práticas de Engenharia de Software.
+- Construir uma arquitetura escalável baseada em Multi-tenancy.
+- Aplicar conceitos de arquitetura limpa e separação de responsabilidades.
+- Integrar serviços reais de pagamento utilizando Mercado Pago.
+- Demonstrar conhecimentos técnicos através de uma documentação profissional.
+- Servir como estudo de caso para recrutadores, desenvolvedores e estudantes.
+
+---
+
+# Demonstration
+
+> 🚧 Em breve serão adicionados GIFs, screenshots e vídeos demonstrando o sistema em funcionamento.
+
+---
+
+# Key Features
+
+| Feature | Status |
+|----------|:------:|
+| Multi-tenancy (Subdomains) | ✅ |
+| Public Booking System | ✅ |
+| Business Management | ✅ |
+| Staff Management | ✅ |
+| Collaborator Panel | ✅ |
+| Appointment Scheduling | ✅ |
+| Shopping Cart | ✅ |
+| Online Payments | ✅ |
+| Mercado Pago OAuth | ✅ |
+| Payment Policies | ✅ |
+| Payment Webhooks | ✅ |
+| Role-based Permissions | ✅ |
+| REST API | ✅ |
+| Docker Environment | ✅ |
+| Automated Tests | ✅ |
+
+---
+
+# System Architecture
+
+A arquitetura foi desenvolvida para ser modular, escalável e de fácil manutenção.
+
+```text
+                Internet
+                     │
+             Cloudflare DNS
+                     │
+          Cloudflare Tunnel
+                     │
+              Django Application
+                     │
+    ┌────────────────┼────────────────┐
+    │                │                │
+ REST API       Public Website      Panel
+    │
+    ├── Accounts
+    ├── Business
+    ├── Appointments
+    ├── Collaborators
+    ├── Payments
+    └── Panel
+```
+
+📖 A documentação completa da arquitetura está disponível em:
+
+> **docs/02-architecture.md**
+
+---
+
+# Technology Stack
+
+## Backend
+
+- Python
+- Django
+- Django REST Framework
+
+## Frontend
+
+- HTML
+- CSS
+- JavaScript
+
+## Database
+
+- SQLite (Development)
+- MySQL (Production)
+
+## Infrastructure
+
+- Docker
+- Docker Compose
+- Cloudflare Tunnel
+
+## Integrations
+
+- Mercado Pago
+- OAuth 2.0
+- PKCE
+- Webhooks
+
+---
+
+# Documentation
+
+Toda a documentação técnica do projeto está organizada em módulos.
+
+| Document | Description |
+|----------|-------------|
+| Overview | Visão geral do projeto |
+| Architecture | Arquitetura completa |
+| Business Rules | Regras de negócio |
+| Multi-tenancy | Arquitetura Multiempresa |
+| Authentication | Sistema de autenticação |
+| Appointment Flow | Fluxo de agendamentos |
+| Payment System | Integração com Mercado Pago |
+| Security | Segurança da aplicação |
+| Testing | Estratégia de testes |
+| Docker | Ambiente de desenvolvimento |
+| Deployment | Infraestrutura |
+| Roadmap | Evolução do projeto |
+
+---
+
+# Development Highlights
+
+Durante o desenvolvimento deste SaaS foram aplicados diversos conceitos de Engenharia de Software, incluindo:
+
+- Arquitetura modular
+- Multi-tenancy por subdomínio
+- Controle de permissões por perfil
+- Integração com APIs externas
+- OAuth 2.0 + PKCE
+- Webhooks
+- Docker
+- REST APIs
+- Testes automatizados
+- Documentação técnica
+- Boas práticas de Git
+
+---
+
+# Project Roadmap
+
+## Current
+
+- ✅ Multi-tenancy
+- ✅ Public Scheduling
+- ✅ Payment Integration
+- ✅ Docker Environment
+- ✅ Cloudflare Integration
+
+## Next Steps
+
+- Mobile Application
+- Analytics Dashboard
+- WhatsApp Integration
+- AI-powered Features
+- White Label Support
+- Financial Reports
+
+---
+
+# Why this Repository Exists
+
+Este repositório representa minha principal jornada de aprendizado e evolução como desenvolvedor Back-end.
+
+Mais do que apresentar funcionalidades implementadas, seu objetivo é documentar as decisões de arquitetura, os desafios encontrados e as soluções adotadas durante o desenvolvimento de um SaaS real.
+
+Acredito que um bom software não é definido apenas pelo seu código, mas também pela qualidade da documentação, pela clareza das decisões técnicas e pela capacidade de comunicar sua arquitetura.
+
+---
+
+# About the Developer
+
+## Luan Ferreira Lima
+
+Software Engineering Student
+
+Backend Developer focused on Python & Django
+
+GitHub:
+> https://github.com/Luan280
+
+LinkedIn:
+> https://linkedin.com/in/luan-lima280
+
+---
+
+<div align="center">
+
+### ⭐ If you enjoyed this project, consider giving it a star.
+
+**Thank you for visiting this portfolio!**
+
+</div>
