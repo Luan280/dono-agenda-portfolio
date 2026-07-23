@@ -1,0 +1,274 @@
+RESUMO TÉCNICO DO MODELO DE DOMÍNIO
+===================================
+
+Escopo analisado
+----------------
+
+O repositório de portfólio está na branch main, commit 70b2215. O código-fonte
+Django usado no levantamento está no repositório scheduling_website, branch
+feature/landing-page, commit b6f8f9f.
+
+A análise foi somente de leitura. Foram consultados models, migrations,
+services, signals, middleware, APIs, testes e documentação. Nenhuma migration
+foi criada ou executada, nenhum dado de banco foi acessado e nenhum segredo ou
+valor de variável de ambiente foi exposto.
+
+Visão geral
+-----------
+
+Foram analisadas 11 aplicações próprias do projeto:
+
+- accounts: usuários, clientes globais e autenticação;
+- business: empresas, planos, trial e endereço;
+- collaborators: colaboradores, papéis, serviços ativos e disponibilidade;
+- services: catálogo de serviços e variações;
+- appointments: carrinho, agenda, conflitos e agendamentos;
+- payments: políticas financeiras, Mercado Pago, pagamentos e webhooks;
+- core: auditoria e comandos auxiliares;
+- api: APIs públicas, de clientes e de staff;
+- panel: interface do painel administrativo;
+- frontend: páginas e checkout públicos;
+- notifications: módulo reservado, ainda sem domínio persistente.
+
+O sistema possui 23 models persistentes próprios. A entidade central é
+Business, que representa o tenant. O banco é compartilhado entre empresas e o
+isolamento é lógico, por campos e caminhos de ownership relacionados a
+Business.
+
+Entidades persistentes
+----------------------
+
+accounts:
+- User: identidade autenticável de owner, manager e collaborator;
+- Client: cliente final global, identificado principalmente por telefone;
+- ClientBusiness: vínculo explícito entre Client e Business.
+
+business:
+- Plan: plano comercial, preço, comissão e feature flags;
+- Business: empresa/tenant, owner, slug, plano e estado da assinatura;
+- BusinessTrialUsage: registro único de consumo de trial por documento;
+- Address: endereço único de um Business.
+
+collaborators:
+- Collaborator: vínculo de um User com um Business e seu papel;
+- ServiceAssignment: associação entre Collaborator e Service;
+- CollaboratorServiceVariation: associação com ServiceVariation;
+- CollaboratorWeeklyAvailability: disponibilidade semanal recorrente;
+- CollaboratorAvailabilityException: exceção de disponibilidade por data.
+
+services:
+- Service: categoria de serviço pertencente ao Business;
+- ServiceVariation: item vendável, com preço e duração.
+
+appointments:
+- Appointment: agendamento, reserva ou bloqueio operacional;
+- AppointmentItem: snapshot de nome, preço e duração do item agendado;
+- AppointmentCart: carrinho temporário de agendamento;
+- AppointmentCartItem: variações selecionadas no carrinho.
+
+payments:
+- BusinessPaymentSettings: política financeira do Business;
+- PaymentProviderAccount: conexão OAuth do Business com Mercado Pago;
+- Payment: tentativa ou transação vinculada a um Appointment;
+- PaymentWebhookEvent: evento idempotente recebido do provedor.
+
+core:
+- SecurityAuditEvent: auditoria de ações sensíveis, opcionalmente associada a
+  User e Business.
+
+Relacionamentos e ownership
+---------------------------
+
+Foram identificados 31 relacionamentos explícitos de domínio, além das
+relações de grupos e permissões herdadas do Django Auth.
+
+Os principais caminhos são:
+
+- User -> Business, como owner;
+- User -> Collaborator -> Business, como membership de staff;
+- Client -> ClientBusiness -> Business;
+- Business -> Service -> ServiceVariation;
+- Business -> Collaborator -> disponibilidade e serviços atribuídos;
+- Business -> Appointment -> AppointmentItem -> Payment;
+- Business -> AppointmentCart -> AppointmentCartItem;
+- Business -> BusinessPaymentSettings;
+- Business -> PaymentProviderAccount;
+- Business -> SecurityAuditEvent.
+
+Não existem ManyToManyFields próprios no domínio. As relações N:N relevantes
+são representadas por ClientBusiness, ServiceAssignment e
+CollaboratorServiceVariation.
+
+Multi-tenancy
+-------------
+
+Business é o tenant do sistema.
+
+Nas APIs públicas, o Business é resolvido pelo slug obtido do host, subdomínio,
+header ou parâmetro permitido, e somente empresas ativas são retornadas.
+
+No painel privado, active_business_id é guardado na sessão. O StaffMiddleware
+valida esse ID contra uma membership Collaborator ativa do usuário e define
+request.staff. As APIs privadas devem filtrar dados por
+request.staff.business.
+
+User, Client, Plan e alguns registros de integração ou auditoria podem ser
+globais. Client pode se relacionar com vários Businesses, e User pode possuir
+ou trabalhar em vários Businesses.
+
+A presença de ForeignKeys não garante sozinha o isolamento. Algumas
+consistências entre campos de tenant são validadas apenas nos services. O banco
+não impede estruturalmente, por exemplo, um Appointment de um Business apontar
+para um Collaborator de outro Business se a gravação contornar o fluxo normal.
+
+Autenticação e autorização
+--------------------------
+
+User é o model de autenticação de staff. O login principal usa CPF normalizado,
+e o backend também aceita e-mail.
+
+Os papéis SaaS são armazenados em Collaborator.role:
+
+- owner;
+- manager;
+- collaborator.
+
+As permissões operacionais são properties de Collaborator e classes de
+permissão DRF. User.is_staff pertence à administração Django e não representa,
+sozinho, o papel do usuário dentro de um Business.
+
+Client não é um User. Sua autenticação utiliza JWT próprio. Confirmação de
+e-mail e recuperação de senha não possuem models de token específicos; usam
+mecanismos assinados ou padrões do Django.
+
+Domínio de agendamentos
+-----------------------
+
+A disponibilidade resulta da agenda semanal do Collaborator, das exceções e
+dos conflitos com appointments existentes. O carrinho reúne uma ou mais
+ServiceVariations, calcula preço e duração e, no checkout, cria Appointment e
+AppointmentItems com snapshots dos dados comerciais.
+
+Estados declarados do Appointment:
+
+- pending_payment;
+- scheduled;
+- done;
+- canceled;
+- no_show;
+- blocked.
+
+Transições confirmadas no código:
+
+- checkout sem pagamento obrigatório -> scheduled;
+- checkout com pagamento obrigatório -> pending_payment;
+- pending_payment -> scheduled quando o valor obrigatório é atingido;
+- pending_payment -> canceled quando a reserva expira;
+- pending_payment ou scheduled -> canceled por cancelamento;
+- bloqueio manual pode criar um Appointment com estado blocked.
+
+Não foram encontradas transições de domínio claras para done e no_show. Não há
+uma entidade separada de histórico de transições.
+
+Domínio financeiro
+------------------
+
+BusinessPaymentSettings define se o pagamento é desativado, opcional ou
+obrigatório, se a cobrança é integral ou por entrada percentual e por quanto
+tempo uma reserva permanece válida.
+
+PaymentProviderAccount armazena a conexão Mercado Pago do Business. Access
+Token e Refresh Token são persistidos criptografados com Fernet. Esses campos,
+identificadores externos, scopes, metadata e payloads de webhook devem ser
+tratados como sensíveis.
+
+Appointment pode possuir múltiplos Payments. Cada Payment registra valor
+solicitado, valor efetivamente pago, método, origem, status, chave de
+idempotência e snapshots de comissão. O status financeiro agregado é calculado
+a partir de paid_amount, não apenas do preço do agendamento.
+
+Estados de Payment:
+
+- pending;
+- partial;
+- paid;
+- failed.
+
+PaymentWebhookEvent evita reaplicação do mesmo evento pela combinação de
+provider e provider_event_id. Um pagamento confirmado pode promover uma
+reserva para scheduled. Pagamentos recebidos depois de um cancelamento são
+preservados e marcados para revisão. Não existem models de reembolso,
+chargeback ou conciliação periódica.
+
+Principais classes não persistentes
+-----------------------------------
+
+As regras estão distribuídas principalmente entre:
+
+- AppointmentService, AppointmentCartService, AvailabilityService,
+  ConflictService e SlotService;
+- PaymentService, PaymentPolicyService, PaymentReservationService e
+  PaymentWebhookService;
+- MercadoPagoOAuthService, MercadoPagoWebhookService,
+  PaymentCredentialService e MercadoPagoGateway;
+- PlanLimitPolicy e serviços de ciclo comercial;
+- StaffMiddleware, permissões DRF e resolvedores de tenant;
+- UserManager, backend de autenticação e serviços de tokens.
+
+Principais riscos e ambiguidades
+--------------------------------
+
+- O banco não contém constraints para todas as consistências cross-tenant.
+- Business.owner e Collaborator com role owner duplicam parcialmente o
+  conceito de ownership sem constraint permanente de alinhamento.
+- Exclusões por CASCADE podem remover dados operacionais; o fluxo documentado
+  de encerramento de Business é lógico, não físico.
+- Client usa CASCADE em Appointment, o que pode conflitar com preservação de
+  histórico, embora Payments protegidos possam bloquear parte da exclusão.
+- Não existe constraint de banco para impedir sobreposição de horários ou
+  garantir end_datetime maior que start_datetime.
+- A disponibilidade semanal permite apenas uma janela por colaborador/dia.
+- Exceções de disponibilidade não possuem motivo, intervalo de vários dias ou
+  constraints completas de horário.
+- ServiceVariation não possui constraint de preço não negativo ou duração
+  positiva.
+- Business.document é indexado, mas não é único fora de BusinessTrialUsage.
+- PaymentWebhookEvent não possui vínculo direto com Business ou Payment.
+- Payloads e mensagens de erro de webhook podem conter informação sensível e
+  exigem política de sanitização e retenção.
+- A expiração de reservas depende de um agendador externo.
+- Não existe job periódico de reconciliação de pagamentos.
+- Unit, relatórios e notificações operacionais aparecem no planejamento, mas
+  ainda não existem como domínio implementado.
+
+Diagramas recomendados
+----------------------
+
+1. Visão global do domínio.
+2. Accounts, usuários e papéis.
+3. Business e multi-tenancy.
+4. Collaborators, serviços e variações.
+5. Disponibilidade, conflitos e appointments.
+6. Carrinho e checkout.
+7. Pagamentos e Mercado Pago.
+8. Infraestrutura e integrações externas.
+
+Conclusão
+---------
+
+O modelo está organizado em aplicações Django com Business como raiz do
+domínio multi-tenant. O sistema possui bons mecanismos de validação nos
+services, snapshots de agendamento, idempotência financeira e criptografia de
+credenciais. O principal ponto arquitetural de atenção é que parte importante
+do isolamento e da integridade entre tenants depende dos caminhos corretos da
+aplicação, e não de garantias estruturais completas no banco.
+
+Totais consolidados:
+
+- aplicações próprias analisadas: 11;
+- models persistentes próprios: 23;
+- classes/serviços de domínio centrais não persistentes: 24;
+- relacionamentos explícitos de domínio: 31;
+- entidade central: Business;
+- arquivos funcionais alterados: nenhum;
+- migrations criadas ou executadas: nenhuma.
