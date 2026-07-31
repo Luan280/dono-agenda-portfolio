@@ -1,0 +1,83 @@
+:root {
+    /* Brand */
+    --color-primary: #128feb;
+    --color-primary-hover: #0d7fd3;
+    --color-primary-dark: #075f9f;
+
+    --color-accent: #fc7b22;
+    --color-accent-hover: #e96a12;
+
+    /* Neutral */
+    --color-background: #f7f9fc;
+    --color-surface: #ffffff;
+    --color-surface-soft: #f0f4f8;
+
+    --color-text: #172033;
+    --color-text-muted: #657086;
+    --color-heading: #101828;
+
+    --color-border: #dfe5ee;
+    --color-border-strong: #cbd5e1;
+
+    /* Feedback */
+    --color-success: #16a34a;
+    --color-warning: #d97706;
+    --color-danger: #dc2626;
+
+    /* Typography */
+    --font-family-base:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 2rem;
+    --font-size-4xl: 2.75rem;
+    --font-size-5xl: 3.5rem;
+
+    --line-height-tight: 1.1;
+    --line-height-heading: 1.2;
+    --line-height-base: 1.6;
+
+    /* Layout */
+    --container-width: 1200px;
+    --container-padding: 1.5rem;
+
+    /* Spacing */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+
+    /* Radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
+    --radius-xl: 1.75rem;
+    --radius-pill: 999px;
+
+    /* Shadows */
+    --shadow-sm: 0 4px 16px rgb(15 23 42 / 8%);
+    --shadow-md: 0 16px 40px rgb(15 23 42 / 12%);
+    --shadow-lg: 0 24px 64px rgb(15 23 42 / 16%);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+}

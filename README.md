@@ -1,3 +1,4 @@
+[![Live Prototype](https://img.shields.io/badge/Live%20Prototype-GitHub%20Pages-128FEB?style=for-the-badge&logo=github)](https://luan280.github.io/scheduling-saas-portfolio/)
 <!-- ========================================================= -->
 <!-- Scheduling SaaS Portfolio                                 -->
 <!-- README v1.0                                                -->
@@ -54,7 +55,14 @@ Este projeto foi criado com os seguintes objetivos:
 
 # Demonstration
 
-> 🚧 Em breve serão adicionados GIFs, screenshots e vídeos demonstrando o sistema em funcionamento.
+```markdown
+# Live Prototype
+
+Acesse a primeira versão visual do produto:
+
+[View Live Prototype](https://luan280.github.io/scheduling-saas-portfolio/)
+
+> O protótipo é estático e não executa autenticação, pagamentos ou operações reais.
 
 ---
 
