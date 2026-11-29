@@ -1,12 +1,12 @@
-[![Live Prototype](https://img.shields.io/badge/Live%20Prototype-GitHub%20Pages-128FEB?style=for-the-badge&logo=github)](https://luan280.github.io/scheduling-saas-portfolio/)
+[![Live Prototype](https://img.shields.io/badge/Live%20Prototype-GitHub%20Pages-128FEB?style=for-the-badge&logo=github)](https://luan280.github.io/dono-agenda-portfolio/)
 <!-- ========================================================= -->
-<!-- Scheduling SaaS Portfolio                                 -->
+<!-- Dono Agenda Portfolio                                     -->
 <!-- README v1.0                                                -->
 <!-- ========================================================= -->
 
 <div align="center">
 
-# Scheduling SaaS Portfolio
+# Dono Agenda — Portfolio
 
 ### Multi-tenant Scheduling Platform built with Django
 
@@ -18,9 +18,9 @@
 
 ![Status](https://img.shields.io/badge/status-active-success?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python)
-![Django](https://img.shields.io/badge/Django-5.x-092E20?style=for-the-badge&logo=django)
+![Django](https://img.shields.io/badge/Django-5.2-092E20?style=for-the-badge&logo=django)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-enabled-2496ED?style=for-the-badge&logo=docker)
-![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)
 
 </div>
 
@@ -57,7 +57,7 @@ Este projeto foi criado com os seguintes objetivos:
 
 Acesse a primeira versão visual do produto:
 
-[View Live Prototype](https://luan280.github.io/scheduling-saas-portfolio/)
+[View Live Prototype](https://luan280.github.io/dono-agenda-portfolio/) · Produto em produção: [donoon.com.br](https://donoon.com.br)
 
 > O protótipo é estático e não executa autenticação, pagamentos ou operações reais.
 
@@ -80,6 +80,8 @@ Acesse a primeira versão visual do produto:
 | Payment Webhooks | ✅ |
 | Role-based Permissions | ✅ |
 | REST API | ✅ |
+| Google Calendar Sync | ✅ |
+| SaaS Subscription Billing | ✅ |
 | Docker Environment | ✅ |
 | Automated Tests | ✅ |
 
@@ -110,7 +112,7 @@ A arquitetura foi desenvolvida para ser modular, escalável e de fácil manuten�
     └── Panel
 ```
 
-📖 Visão geral do projeto: [docs/01-overview.md](docs/01-overview.md)
+📖 Arquitetura detalhada: [docs/02-architecture.md](docs/02-architecture.md)
 
 ---
 
@@ -156,18 +158,21 @@ A arquitetura foi desenvolvida para ser modular, escalável e de fácil manuten�
 
 # Documentation
 
-A documentação técnica pública está sendo publicada por módulos.
+A documentação foi organizada para leitura progressiva.
 
-| Document | Description | Status |
-|----------|-------------|:------:|
-| [Product Blueprint](docs/00-product-blueprint.md) | Visão de produto | ✅ |
-| [Overview](docs/01-overview.md) | Visão geral do projeto | ✅ |
-| Architecture | Arquitetura completa | Em produção |
-| Multi-tenancy | Arquitetura multiempresa | Em produção |
-| Payment System | Integração com Mercado Pago | Em produção |
-| Security | Segurança da aplicação | Em produção |
-| Testing | Estratégia de testes | Em produção |
-| Deployment | Infraestrutura | Em produção |
+| # | Document | Description |
+|---|----------|-------------|
+| 00 | [Product Blueprint](docs/00-product-blueprint.md) | Jornada do produto |
+| 01 | [Overview](docs/01-overview.md) | Visão geral, perfis e módulos |
+| 02 | [System Architecture](docs/02-architecture.md) | Monólito modular, apps e decisões |
+| 03 | [Business Rules](docs/03-business-rules.md) | Agenda, disponibilidade e regras financeiras |
+| 04 | [Multi-Tenancy & Access Control](docs/04-multi-tenancy.md) | Isolamento entre empresas e papéis |
+| 05 | [Payment System](docs/05-payments.md) | Pix, idempotência, webhooks e OAuth + PKCE |
+| 06 | [Integrations](docs/06-integrations.md) | Google Agenda com outbox transacional |
+| 07 | [Security](docs/07-security.md) | Controles de segurança |
+| 08 | [Testing & CI](docs/08-testing.md) | pytest, E2E e CI com shards |
+| 09 | [Infrastructure](docs/09-infrastructure.md) | Docker, Nginx, Gunicorn e Cloudflare |
+| 10 | [Roadmap](docs/10-roadmap.md) | Estado atual e próximos passos |
 
 ---
 
@@ -198,15 +203,15 @@ Durante o desenvolvimento deste SaaS foram aplicados diversos conceitos de Engen
 - ✅ Payment Integration
 - ✅ Docker Environment
 - ✅ Cloudflare Integration
+- ✅ Google Calendar Sync
+- ✅ SaaS Subscription Billing
 
 ## Next Steps
 
-- Mobile Application
-- Analytics Dashboard
-- WhatsApp Integration
-- AI-powered Features
-- White Label Support
-- Financial Reports
+- WhatsApp via API
+- Lista de espera
+- Relatórios financeiros
+- Unidades (empresa com mais de um endereço)
 
 ---
 

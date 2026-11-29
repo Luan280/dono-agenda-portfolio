@@ -13,7 +13,7 @@
 
 # Overview
 
-Scheduling SaaS é uma plataforma **Software as a Service (SaaS)** desenvolvida para empresas que trabalham com atendimentos agendados.
+A **Dono Agenda** é uma plataforma **Software as a Service (SaaS)** desenvolvida para empresas que trabalham com atendimentos agendados.
 
 O objetivo do sistema é centralizar todo o processo de gerenciamento de clientes, colaboradores, serviços, horários e pagamentos em uma única aplicação, oferecendo uma experiência simples para os clientes finais e ferramentas completas de gestão para os proprietários dos negócios.
 
@@ -37,7 +37,7 @@ Embora funcionem em um primeiro momento, essas soluções apresentam diversas li
 - controle financeiro descentralizado;
 - dependência de atendimento manual.
 
-Scheduling SaaS foi criado para resolver esses problemas através de uma plataforma moderna, escalável e preparada para atender empresas de diferentes segmentos.
+A Dono Agenda foi criada para resolver esses problemas através de uma plataforma moderna, escalável e preparada para atender empresas de diferentes segmentos.
 
 ---
 
@@ -235,8 +235,7 @@ O projeto utiliza tecnologias modernas e consolidadas no mercado.
 
 ## Database
 
-- SQLite (desenvolvimento)
-- MySQL (produção)
+- PostgreSQL 17
 
 ## Infrastructure
 
@@ -259,53 +258,18 @@ Esta documentação foi organizada para apresentar o projeto de forma progressiv
 
 Cada documento aprofunda um aspecto específico da aplicação.
 
-```text
-01 - Overview
-
-↓
-
-02 - Architecture
-
-↓
-
-03 - Business Rules
-
-↓
-
-04 - Multi-Tenancy
-
-↓
-
-05 - Authentication
-
-↓
-
-06 - Appointment System
-
-↓
-
-07 - Payment System
-
-↓
-
-08 - Security
-
-↓
-
-09 - Testing
-
-↓
-
-10 - Docker
-
-↓
-
-11 - Infrastructure
-
-↓
-
-12 - Roadmap
-```
+| # | Document |
+|---|----------|
+| 01 | [Overview](01-overview.md) |
+| 02 | [System Architecture](02-architecture.md) |
+| 03 | [Business Rules](03-business-rules.md) |
+| 04 | [Multi-Tenancy & Access Control](04-multi-tenancy.md) |
+| 05 | [Payment System](05-payments.md) |
+| 06 | [Integrations](06-integrations.md) |
+| 07 | [Security](07-security.md) |
+| 08 | [Testing & CI](08-testing.md) |
+| 09 | [Infrastructure](09-infrastructure.md) |
+| 10 | [Roadmap](10-roadmap.md) |
 
 Recomenda-se seguir essa sequência para uma melhor compreensão do sistema.
 
@@ -313,7 +277,7 @@ Recomenda-se seguir essa sequência para uma melhor compreensão do sistema.
 
 # Summary
 
-Scheduling SaaS é mais do que um sistema de agendamentos.
+A Dono Agenda é mais do que um sistema de agendamentos.
 
 O projeto representa a construção de uma plataforma SaaS moderna, desenvolvida com foco em escalabilidade, organização, segurança e boas práticas de Engenharia de Software.
 
