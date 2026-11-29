@@ -28,7 +28,7 @@
 
 # About the Project
 
-Scheduling SaaS é uma plataforma de agendamentos desenvolvida para empresas que trabalham com horários marcados, como barbearias, salões de beleza, clínicas, estúdios e diversos prestadores de serviços.
+Este repositório é o estudo de caso técnico da **Dono Agenda** ([donoon.com.br](https://donoon.com.br)), uma plataforma SaaS de agendamentos desenvolvida para empresas que trabalham com horários marcados, como barbearias, salões de beleza, clínicas, estúdios e diversos prestadores de serviços.
 
 Desde sua concepção, o sistema foi planejado para ser **multi-tenant**, permitindo que múltiplas empresas utilizem a mesma aplicação com isolamento lógico de dados através de subdomínios.
 
@@ -54,9 +54,6 @@ Este projeto foi criado com os seguintes objetivos:
 ---
 
 # Demonstration
-
-```markdown
-# Live Prototype
 
 Acesse a primeira versão visual do produto:
 
@@ -113,9 +110,7 @@ A arquitetura foi desenvolvida para ser modular, escalável e de fácil manuten�
     └── Panel
 ```
 
-📖 A documentação completa da arquitetura está disponível em:
-
-> **docs/02-architecture.md**
+📖 Visão geral do projeto: [docs/01-overview.md](docs/01-overview.md)
 
 ---
 
@@ -135,42 +130,44 @@ A arquitetura foi desenvolvida para ser modular, escalável e de fácil manuten�
 
 ## Database
 
-- SQLite (Development)
-- MySQL (Production)
+- PostgreSQL 17
 
 ## Infrastructure
 
 - Docker
 - Docker Compose
+- Nginx
+- Gunicorn
 - Cloudflare Tunnel
+- GitHub Actions (CI)
 
 ## Integrations
 
-- Mercado Pago
-- OAuth 2.0
-- PKCE
-- Webhooks
+- Mercado Pago (Pix, OAuth 2.0 + PKCE, webhooks)
+- Google Calendar (OAuth 2.0)
+
+## Testing
+
+- pytest e pytest-django
+- Testes unitários e de integração
+- Testes E2E em Chromium, Firefox e WebKit
 
 ---
 
 # Documentation
 
-Toda a documentação técnica do projeto está organizada em módulos.
+A documentação técnica pública está sendo publicada por módulos.
 
-| Document | Description |
-|----------|-------------|
-| Overview | Visão geral do projeto |
-| Architecture | Arquitetura completa |
-| Business Rules | Regras de negócio |
-| Multi-tenancy | Arquitetura Multiempresa |
-| Authentication | Sistema de autenticação |
-| Appointment Flow | Fluxo de agendamentos |
-| Payment System | Integração com Mercado Pago |
-| Security | Segurança da aplicação |
-| Testing | Estratégia de testes |
-| Docker | Ambiente de desenvolvimento |
-| Deployment | Infraestrutura |
-| Roadmap | Evolução do projeto |
+| Document | Description | Status |
+|----------|-------------|:------:|
+| [Product Blueprint](docs/00-product-blueprint.md) | Visão de produto | ✅ |
+| [Overview](docs/01-overview.md) | Visão geral do projeto | ✅ |
+| Architecture | Arquitetura completa | Em produção |
+| Multi-tenancy | Arquitetura multiempresa | Em produção |
+| Payment System | Integração com Mercado Pago | Em produção |
+| Security | Segurança da aplicação | Em produção |
+| Testing | Estratégia de testes | Em produção |
+| Deployment | Infraestrutura | Em produção |
 
 ---
 
