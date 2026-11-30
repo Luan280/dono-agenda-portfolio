@@ -29,7 +29,7 @@
 
 # Secure Development
 
-- **Dependências:** `pip-audit` roda na CI a cada PR.
+- **Dependências:** `pip-audit` é etapa obrigatória da CI local antes de cada merge.
 - **Segredos:** varredura com gitleaks na árvore e nos commits, como etapa obrigatória da CI local antes do merge.
 - **Revisões de segurança:** o projeto passa por auditorias defensivas internas; os achados são tratados como tarefas com evidência no código e testes de regressão.
 - **Arquivos `.env` e credenciais nunca são versionados.**

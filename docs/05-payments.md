@@ -19,12 +19,14 @@ O sistema cobra em dois sentidos diferentes, e eles não se misturam:
 | O que é | Pagamento do agendamento (sinal ou valor integral) | Mensalidade do plano SaaS |
 | App | `payments` | `billing` |
 | Conta Mercado Pago | Do profissional, conectada por OAuth | Da plataforma |
-| Meios | Pix e cartão | Pix e cartão |
+| Meios | Pix (validado ponta a ponta com pagamento real) · cartão (implementado atrás de chave, aguardando homologação no sandbox) | Pix e cartão |
 | Webhook | Próprio, com segredo próprio | Próprio, com segredo próprio |
 
 O único código compartilhado é o cliente HTTP do Mercado Pago e a validação de assinatura dos webhooks.
 
 Os pagamentos ficam atrás de feature flags: com elas desligadas, o agendamento é confirmado sem cobrança e nenhuma chamada ao Mercado Pago é feita.
+
+> **Status real (nov/2026):** o fluxo Pix foi exercitado de ponta a ponta em produção, em aparelho real, com pagamento aprovado. Hoje a operação em produção roda com **pagamentos desligados** por chave de configuração; a reativação exige revisão operacional e os testes E2E documentados. O **cartão** usa o mesmo motor do Pix e está implementado atrás de chave própria, **sem homologação no sandbox** ainda.
 
 # Checkout Flow (Pix)
 

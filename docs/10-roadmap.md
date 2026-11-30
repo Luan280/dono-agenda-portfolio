@@ -18,7 +18,8 @@
 | Multi-tenancy por subdomínio | Implementado |
 | Agendamento público com carrinho | Implementado |
 | Painel da empresa, equipe e permissões | Implementado |
-| Checkout de agendamento com Pix e cartão | Implementado |
+| Checkout de agendamento com Pix | Implementado e validado com pagamento real; **desligado em produção** por chave |
+| Pagamento com cartão | Implementado atrás de chave; homologação no sandbox pendente |
 | Assinatura mensal do SaaS (billing) | Implementado |
 | Google Agenda | Implementado e validado com a API real |
 | WhatsApp manual (link após confirmação) | Implementado |

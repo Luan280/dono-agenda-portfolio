@@ -29,13 +29,14 @@
 | Ambiente | Uso |
 |----------|-----|
 | Desenvolvimento | Docker Compose com PostgreSQL local, mesmo motor de produção |
-| CI | PostgreSQL efêmero por job |
+| CI local | PostgreSQL efêmero por shard |
 | Staging | Stack em containers com Nginx, Gunicorn e PostgreSQL |
 | Produção | `donoon.com.br` e `<empresa>.donoon.com.br` |
 
 # Operations
 
-- **Backups:** dump diário do PostgreSQL com checksum.
+- **Backups:** dump diário do PostgreSQL, criptografado, com checksum conferido e cópia fora do servidor.
+- **Recuperação:** exercitada em um incidente real (nov/2026), quando o provedor do banco gerenciado recusou conexões por limite de cota: o serviço voltou em cerca de 1h16 a partir do backup mais recente, com a integridade conferida antes da restauração e a perda de dados levantada e documentada.
 - **Rotinas periódicas:** expiração de reservas Pix e reconciliação de pagamentos.
 - **Runbooks:** procedimentos documentados para pagamentos em produção, Google Agenda e credenciais do túnel.
 - **Migrations:** verificadas na CI (`makemigrations --check`) e aplicadas a partir de um banco vazio no smoke test.

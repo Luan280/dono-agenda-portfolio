@@ -26,6 +26,8 @@
 
 ---
 
+> 📄 **Estudo de caso em uma página (para recrutadores):** [docs/case-study.md](docs/case-study.md)
+
 # About the Project
 
 Este repositório é o estudo de caso técnico da **Dono Agenda** ([donoon.com.br](https://donoon.com.br)), uma plataforma SaaS de agendamentos desenvolvida para empresas que trabalham com horários marcados, como barbearias, salões de beleza, clínicas, estúdios e diversos prestadores de serviços.
@@ -74,7 +76,7 @@ Acesse a primeira versão visual do produto:
 | Collaborator Panel | ✅ |
 | Appointment Scheduling | ✅ |
 | Shopping Cart | ✅ |
-| Online Payments | ✅ |
+| Online Payments (Pix validated end-to-end; card behind flag, pending sandbox homologation; payments currently switched off in production) | 🟡 |
 | Mercado Pago OAuth | ✅ |
 | Payment Policies | ✅ |
 | Payment Webhooks | ✅ |
@@ -141,7 +143,7 @@ A arquitetura foi desenvolvida para ser modular, escalável e de fácil manuten�
 - Nginx
 - Gunicorn
 - Cloudflare Tunnel
-- GitHub Actions (CI)
+- CI local como gate de merge (GitHub Actions versionado, execução suspensa)
 
 ## Integrations
 
@@ -170,7 +172,7 @@ A documentação foi organizada para leitura progressiva.
 | 05 | [Payment System](docs/05-payments.md) | Pix, idempotência, webhooks e OAuth + PKCE |
 | 06 | [Integrations](docs/06-integrations.md) | Google Agenda com outbox transacional |
 | 07 | [Security](docs/07-security.md) | Controles de segurança |
-| 08 | [Testing & CI](docs/08-testing.md) | pytest, E2E e CI com shards |
+| 08 | [Testing & CI](docs/08-testing.md) | pytest, E2E e CI local com shards |
 | 09 | [Infrastructure](docs/09-infrastructure.md) | Docker, Nginx, Gunicorn e Cloudflare |
 | 10 | [Roadmap](docs/10-roadmap.md) | Estado atual e próximos passos |
 

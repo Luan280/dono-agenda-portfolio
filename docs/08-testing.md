@@ -17,7 +17,8 @@
 | pytest + pytest-django | Testes unitários, de integração e de contrato da API |
 | PostgreSQL real | Testes de concorrência e de transação rodam no mesmo banco de produção, não em SQLite |
 | Testes E2E | Fluxos de interface validados em Chromium, Firefox e WebKit |
-| GitHub Actions | Pipeline de CI a cada pull request |
+| CI local (`scripts/local_ci.sh`) | Gate oficial de merge desde nov/2026: build, checks, auditoria de dependências, varredura de segredos, smoke em PostgreSQL e suíte completa em 4 shards |
+| GitHub Actions | Workflow equivalente versionado no repositório; **execução suspensa** desde nov/2026 por bloqueio de cobrança da conta |
 
 # What Is Tested
 
@@ -30,24 +31,27 @@
 
 # CI Pipeline
 
+> **Situação atual (nov/2026):** o GitHub Actions da conta está com a execução bloqueada por cobrança — os jobs não chegam a iniciar. Desde então, o **gate oficial de merge é uma CI local** que reproduz os mesmos estágios, executada antes de cada integração. O workflow do GitHub continua versionado para voltar a ser o gate quando a conta for regularizada.
+
 ```mermaid
 flowchart LR
-    PR[Pull request] --> QC[quick-checks<br/>build, manage.py check,<br/>migrations, testes do diff]
-    PR --> DA[dependency-audit<br/>pip-audit]
-    PR --> SM[postgres smoke<br/>migrate do zero]
-    PR --> SH[suíte completa<br/>4 shards paralelos]
-    SH --> TC[tests-complete<br/>gate de merge]
+    PR[Pull request] --> Q[quick<br/>build, manage.py check,<br/>makemigrations --check]
+    PR --> I[integrity<br/>diff, sintaxe, lint crítico]
+    PR --> A[audit<br/>pip-audit]
+    PR --> S[secrets<br/>gitleaks]
+    PR --> SM[smoke<br/>migrate do zero em PostgreSQL]
+    PR --> SH[suíte completa<br/>4 shards com PostgreSQL próprio]
+    SH --> TC[verify<br/>união dos shards = coleta completa]
 ```
 
-- A suíte completa é dividida em **4 jobs paralelos**, cada um com seu próprio PostgreSQL.
-- O job `tests-complete` só aprova o merge se todos os shards passarem **e** a união dos testes executados for exatamente igual à coleta completa do pytest. Isso impede que um teste "suma" da execução sem ninguém perceber.
-- Um push novo no PR cancela a execução anterior.
-- Uma CI local equivalente, com varredura de segredos e verificação de integridade, é usada como gate antes da integração.
+- A suíte completa é dividida em **4 shards**, cada um com seu próprio PostgreSQL.
+- A etapa final só aprova se todos os estágios passarem **e** a união dos testes executados for exatamente igual à coleta completa do pytest — nenhum teste pode "sumir" da execução.
+- Verificação que depende de rede indisponível fica **BLOCKED**, nunca PASS; um gate obrigatório bloqueado reprova o merge.
 
 # Development Practice
 
 - Cada mudança entra por **pull request**, com descrição e evidência de testes.
-- Durante o desenvolvimento, roda-se o menor conjunto de testes relacionado à tarefa; a suíte completa roda na CI.
+- Durante o desenvolvimento, roda-se o menor conjunto de testes relacionado à tarefa; a suíte completa roda na CI local antes do merge.
 - Mudanças de comportamento atualizam a documentação técnica correspondente no mesmo PR.
 
 ---
